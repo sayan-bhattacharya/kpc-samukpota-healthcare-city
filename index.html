@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Healthcare City Samukpota · DPR (revised)</title>
+  <style>
+    :root { --navy:#0b2a4a; --gold:#c9a240; --ink:#2d3744; --muted:#6b7280; --paper:#f4f6f8; --line:#dce2e8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Calibri, "Segoe UI", Arial, sans-serif; background:var(--paper); color:var(--ink); }
+    header { background:var(--navy); color:#fff; padding:28px 8vw 32px; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; border-top:4px solid var(--gold); }
+    header img { height:52px; background:#fff; padding:6px 10px; border-radius:8px; }
+    header h1 { margin:0 0 6px; font-size:clamp(22px,3vw,34px); letter-spacing:-0.03em; }
+    header p { margin:0; color:#c5d0dc; }
+    nav { display:flex; gap:18px; flex-wrap:wrap; padding:12px 8vw; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:4; }
+    nav a { color:var(--navy); text-decoration:none; font-weight:700; font-size:14px; }
+    main { padding:36px 8vw 80px; max-width:1400px; margin:0 auto; }
+    h2 { color:var(--navy); font-size:26px; margin:48px 0 8px; }
+    .lede { color:var(--muted); max-width:70ch; margin:0 0 20px; }
+    .stage { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:var(--navy); color:#fff; }
+    .toolbar button { background:transparent; color:var(--gold); border:1px solid var(--gold); padding:6px 12px; border-radius:6px; cursor:pointer; font-weight:700; }
+    .stage img { width:100%; display:block; }
+    .thumbs { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:8px; margin-top:14px; }
+    .thumbs img { width:100%; border-radius:8px; border:2px solid transparent; cursor:pointer; }
+    .thumbs img.active { border-color:var(--gold); }
+    video { width:100%; display:block; background:#000; border-radius:14px; }
+    .btn { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; padding:12px 18px; border-radius:8px; font-weight:700; margin:8px 8px 0 0; }
+    .btn.gold { background:var(--gold); color:var(--navy); }
+    footer { background:var(--navy); color:#9aa8b6; padding:22px 8vw; font-size:13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p style="color:#c9a240;font-weight:700;letter-spacing:.12em;font-size:12px;margin-bottom:8px;">KPC GROUP · SAMUKPOTA · SOUTH 24 PARGANAS · JULY 2026</p>
+      <h1>Healthcare City Samukpota — DPR</h1>
+      <p>Revised 23-slide deck: registered land schedule, OG vision, employment win-win, branded clinical stills.</p>
+    </div>
+    <img src="media/kpc-logo.jpeg" alt="KPC Group"/>
+  </header>
+  <nav>
+    <a href="#deck">23-slide deck</a>
+    <a href="#film">Clinical reel</a>
+    <a href="deck/Healthcare_City_Samukpota_DPR_Presentation_REVISED.pptx">PPTX</a>
+    <a href="deck/Healthcare_City_Samukpota_DPR_Presentation_REVISED.pdf">PDF</a>
+  </nav>
+  <main>
+    <h2 id="deck">Proposal deck</h2>
+    <p class="lede">Slide 6 is the indenture schedule (300 acres approx. heading; 278 acre 82 decimal summed from the 19 listed areas). Former Vision is slide 7. Investment plus the catalyst win-win is slide 19 (OG slide 18, shifted by the land insert).</p>
+    <div class="stage">
+      <div class="toolbar">
+        <button type="button" id="prev">Previous</button>
+        <span id="label">Slide 1 / 23</span>
+        <button type="button" id="next">Next</button>
+      </div>
+      <img id="hero" src="slides/Slide1.PNG" alt="Samukpota DPR slide"/>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <p>
+      <a class="btn" href="deck/Healthcare_City_Samukpota_DPR_Presentation_REVISED.pptx">Download PPTX</a>
+      <a class="btn gold" href="deck/Healthcare_City_Samukpota_DPR_Presentation_REVISED.pdf">Download PDF</a>
+    </p>
+
+    <h2 id="film">Clinical care zone — branded reel</h2>
+    <p class="lede">Compressed 720p cut of the Healthcare City clinical reel. Original master remains in the project folder.</p>
+    <video controls playsinline src="media/clinical_reel.mp4"></video>
+  </main>
+  <footer>KPC Group · Healthcare City Samukpota · Confidential client preview · separate from the Jadavpur integrated proposal</footer>
+  <script>
+    const n = 23; let i = 1;
+    const hero = document.getElementById("hero");
+    const label = document.getElementById("label");
+    const thumbs = document.getElementById("thumbs");
+    function src(k) { return "slides/Slide" + k + ".PNG"; }
+    function show(k) {
+      i = ((k - 1 + n) % n) + 1;
+      hero.src = src(i);
+      label.textContent = "Slide " + i + " / " + n;
+      thumbs.querySelectorAll("img").forEach((el, idx) => el.classList.toggle("active", idx + 1 === i));
+    }
+    for (let k = 1; k <= n; k++) {
+      const img = document.createElement("img");
+      img.src = src(k); img.alt = "Slide " + k;
+      img.addEventListener("click", () => show(k));
+      thumbs.appendChild(img);
+    }
+    document.getElementById("prev").onclick = () => show(i - 1);
+    document.getElementById("next").onclick = () => show(i + 1);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(i - 1);
+      if (e.key === "ArrowRight") show(i + 1);
+    });
+    show(1);
+  </script>
+</body>
+</html>
